@@ -1,0 +1,79 @@
+/* 1. Remove the browser's default margins and scrollbars*/
+body {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    user-select: none; /*So that text does not get selected while playing games*/
+    background-color: #1e1b4b; /*Background color before loading the 3D scene */
+}
+
+/* 2. Game UI overlay layer (Wave and HP bar like reels)*/
+#ui-layer {
+    position: absolute;
+    top: 25px;
+    left: 25px;
+    color: #ffffff;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    z-index: 10; /* 3D scene's top layer */
+    pointer-events: none; /* So that clicks on the UI don't interfere with game controls */
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.6); /* For making the text more visible */
+}
+
+/* 3. Game wave counter text */
+#ui-layer h2 {
+    margin: 0 0 5px 0;
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+/* 4. Enemy defeat counter */
+.defeated-text {
+    font-size: 14px;
+    color: #94a3b8;
+    font-weight: 500;
+    margin-bottom: 10px;
+}
+
+/* 5. HP (Health Points) Main Bar Netekner*/
+.hp-bar {
+    width: 150px;
+    height: 12px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 20px;
+    margin-top: 8px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(4px);
+}
+
+/* 6. Live health or inner filling color (like the screenshot's animated yellow color) */
+.hp-fill {
+    width: 40%; /* Game logic dependent */
+    height: 100%;
+    background: linear-gradient(90deg, #eab308, #f59e0b);
+    border-radius: 20px;
+    box-shadow: 0 0 8px #eab308;
+    transition: width 0.3s ease-in-out;
+}
+
+/* 7. Health text counter (e.g., 60 / 150 HP) */
+.hp-text {
+    display: block;
+    font-size: 11px;
+    color: #cbd5e1;
+    margin-top: 4px;
+    font-weight: bold;
+}
+
+/* 8. Screen shot's left side movement control guide (optional but for professional look) */
+.controls-hint {
+    position: absolute;
+    bottom: 25px;
+    left: 25px;
+    color: rgba(255, 255, 255, 0.5);
+    font-family: monospace;
+    font-size: 12px;
+    z-index: 10;
+    pointer-events: none;
+}

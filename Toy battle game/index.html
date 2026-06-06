@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Toy Battle Game</title>
+    <!-- 3D Engine Library -->
+    <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+    <style>
+        body { margin: 0; overflow: hidden; }
+        /* UI Overlay: Wave and HP */
+        #ui-layer {
+            position: absolute;
+            top: 20px; left: 20px;
+            color: white;
+            font-family: sans-serif;
+            z-index: 10;
+            pointer-events: none;
+        }
+        .hp-bar {
+            width: 150px; height: 15px;
+            background: #444;
+            border-radius: 5px; margin-top: 5px;
+        }
+        .hp-fill {
+            width: 40%; height: 100%;
+            background: #e6a100; border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- UI Overlay (Game score) -->
+    <div id="ui-layer">
+        <h2 style="margin: 0;">Wave: 1</h2>
+        <div style="font-size: 14px;">Defeated: 4</div>
+        <div class="hp-bar"><div class="hp-fill"></div></div>
+        <span style="font-size: 11px;">60 / 150 HP</span>
+    </div>
+
+    <!-- 3D Scene Start -->
+    <a-scene>
+        <!-- Ground -->
+        <a-plane position="0 0 0" rotation="-90 0 0" width="50" height="50" color="#3b82f6"></a-plane>
+        
+        <!-- Sky Color -->
+        <a-sky color="#1e1b4b"></a-sky>
+
+        <!-- Toy Enemy (Red Cylinder and Sphere Head) -->
+        <a-entity id="enemy" position="0 0 -4">
+            <!-- Body -->
+            <a-cylinder position="0 0.75 0" radius="0.4" height="1.5" color="#dc2626"></a-cylinder>
+            <!-- Head -->
+            <a-sphere position="0 1.7 0" radius="0.4" color="#dc2626"></a-sphere>
+            <!-- Eyes (Left) -->
+            <a-sphere position="-0.15 1.8 0.35" radius="0.08" color="#fff"></a-sphere>
+            <a-sphere position="-0.15 1.8 0.41" radius="0.03" color="#000"></a-sphere>
+            <!-- Eyes (Right) -->
+            <a-sphere position="0.15 1.8 0.35" radius="0.08" color="#fff"></a-sphere>
+            <a-sphere position="0.15 1.8 0.41" radius="0.03" color="#000"></a-sphere>
+        </a-entity>
+
+        <!-- Player Camera and Hand (First Person Controller) -->
+        <a-entity camera look-controls wasd-controls position="0 1.6 0">
+            <!-- Sword/Toy Weapon that moves with the camera -->
+            <a-entity id="weapon" position="0.5 -0.4 -0.8" rotation="0 -90 0">
+                <!-- Sword hilt -->
+                <a-torus position="-0.4 0 0" radius="0.1" tube="0.03" color="#eab308"></a-torus>
+                <!-- Sword blade -->
+                <a-cylinder position="0.1 0 0" rotation="0 0 90" radius="0.05" height="1.0" color="#ec4899"></a-cylinder>
+            </a-entity>
+        </a-entity>
+
+        <!-- Lighting-->
+        <a-entity light="type: ambient; color: #bbb"></a-entity>
+        <a-entity light="type: directional; color: #fff; intensity: 0.6" position="-0.5 1 1"></a-entity>
+    </a-scene>
+
+    <!-- Sound Logic Script-->
+    <script src="script.js"></script>
+</body>
+</html>
